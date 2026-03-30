@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multiplayer Gameroom Core</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f2efe8;
+        --card: rgba(255, 255, 255, 0.82);
+        --ink: #1b2430;
+        --accent: #0f766e;
+        --accent-soft: #d2f4ef;
+        --border: rgba(27, 36, 48, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, #ffe7ba 0, transparent 28%),
+          radial-gradient(circle at right center, #b7ece7 0, transparent 32%),
+          linear-gradient(160deg, #f7f3ea 0%, #efe9dc 100%);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      main {
+        width: min(760px, 100%);
+        background: var(--card);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 32px;
+        box-shadow: 0 24px 80px rgba(27, 36, 48, 0.12);
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+
+      h1 {
+        margin: 16px 0 12px;
+        font-size: clamp(32px, 6vw, 56px);
+        line-height: 1;
+      }
+
+      p {
+        font-size: 18px;
+        line-height: 1.6;
+        margin: 0 0 16px;
+      }
+
+      code {
+        font-family: "SFMono-Regular", "Menlo", monospace;
+        font-size: 0.95em;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .card {
+        padding: 18px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.68);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="pill">Step 1 Foundation</span>
+      <h1>Headless Multiplayer Core</h1>
+      <p>
+        This server exposes a reusable room-based multiplayer backend for browser games.
+        Connect a client to <code>/ws</code>, create or join a room, sync state, chat,
+        and route server-authoritative game actions through a pluggable engine.
+      </p>
+      <div class="grid">
+        <section class="card">
+          <strong>Health</strong>
+          <p><code>GET /health</code> returns a JSON status payload.</p>
+        </section>
+        <section class="card">
+          <strong>Transport</strong>
+          <p><code>GET /ws</code> upgrades to a single WebSocket per browser client.</p>
+        </section>
+        <section class="card">
+          <strong>Engine</strong>
+          <p>The default room engine is <code>noop</code>, ready to swap for a real game.</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
